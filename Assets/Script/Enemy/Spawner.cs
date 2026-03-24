@@ -8,6 +8,7 @@ public class Spawner : MonoBehaviour
     [SerializeField] private GameObject[] _enemy;
     [SerializeField] private Transform[] _transformList;
     [SerializeField] private PlayerExpController playerExpController;
+    [SerializeField] private float delay = 2;
     private EnemyMove _enemyMove;
     private void Start()
     {
@@ -16,7 +17,11 @@ public class Spawner : MonoBehaviour
 
     private IEnumerator Timer()
     {
-        yield return new WaitForSeconds(2f);
+        yield return new WaitForSeconds(delay);
+        if (delay > 0.2f)
+        {
+            delay -= 0.005f;
+        }
         int indexSp = Random.Range(0, _transformList.Length);
         int enemyIndex = Random.Range(0, _enemy.Length);
         _enemyMove = Instantiate(_enemy[enemyIndex], _transformList[indexSp].position, _transformList[indexSp].rotation).GetComponent<EnemyMove>();

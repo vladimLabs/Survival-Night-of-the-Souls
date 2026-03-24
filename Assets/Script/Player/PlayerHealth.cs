@@ -23,7 +23,7 @@ public class PlayerHealth : MonoBehaviour
         {
             hp = maxHealth;
         }
-        healthBar.fillAmount = (hp / maxHealth) / 100;
+        healthBar.fillAmount = (hp / maxHealth);
         animator.SetTrigger("Damage");
         if (hp <= 0)
         {

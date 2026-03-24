@@ -40,8 +40,9 @@ public class PlayerExpController : MonoBehaviour
         }
     
         panel.SetActive(true);
-        
+        xp = 0;
         Time.timeScale = 0;
+        xpImage.fillAmount = xp / 100;
     }
 
     public void Picked()

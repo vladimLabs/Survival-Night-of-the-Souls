@@ -10,7 +10,7 @@ public class EnemyHealth : MonoBehaviour
         health -= damage;
         if (health <= 0)
         {
-            playerExpController.AddXP(15f);
+            playerExpController.AddXP(20);
             Destroy(gameObject); 
         }
     }

@@ -339,7 +339,8 @@ MonoBehaviour:
   - {fileID: 1494755484}
   - {fileID: 1814071300}
   - {fileID: 1855626560}
-  playerExpController: {fileID: 0}
+  playerExpController: {fileID: 621907141}
+  delay: 2
 --- !u!4 &445478995
 Transform:
   m_ObjectHideFlags: 0
@@ -1176,7 +1177,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8959934125221221084, guid: 326b34f3638af3e46b8e5d761d8bbbb8, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_FloatArgument
-      value: 4
+      value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: 8959934125221221084, guid: 326b34f3638af3e46b8e5d761d8bbbb8, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_FloatArgument
@@ -519961,6 +519962,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1160194943}
     m_Modifications:
+    - target: {fileID: 161083956182841384, guid: 51bf9f07c29daaf468f553f6613a80f1, type: 3}
+      propertyPath: m_text
+      value: "-0.3 \u0437\u0430\u0434\u0435\u0440\u0436\u043A\u0430 "
+      objectReference: {fileID: 0}
     - target: {fileID: 1135416500744423791, guid: 51bf9f07c29daaf468f553f6613a80f1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
       value: 2
@@ -520007,7 +520012,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1135416500744423791, guid: 51bf9f07c29daaf468f553f6613a80f1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_FloatArgument
-      value: 0.1
+      value: 0.3
       objectReference: {fileID: 0}
     - target: {fileID: 1135416500744423791, guid: 51bf9f07c29daaf468f553f6613a80f1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -520119,9 +520124,21 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1873379326333430684, guid: fac08214920b0074c8be793a025a7231, type: 3}
+      propertyPath: damage
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1873379326333430684, guid: fac08214920b0074c8be793a025a7231, type: 3}
+      propertyPath: fireRate
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1873379326333430684, guid: fac08214920b0074c8be793a025a7231, type: 3}
       propertyPath: bulletPrefab
       value: 
       objectReference: {fileID: 2519185764618032426, guid: 062e88d7904bc27438c30ff877a45fce, type: 3}
+    - target: {fileID: 1873379326333430684, guid: fac08214920b0074c8be793a025a7231, type: 3}
+      propertyPath: playerHealth
+      value: 
+      objectReference: {fileID: 506616519}
     - target: {fileID: 2224905704182132783, guid: fac08214920b0074c8be793a025a7231, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -520166,8 +520183,20 @@ PrefabInstance:
       propertyPath: m_SortingOrder
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 4546963359770045194, guid: fac08214920b0074c8be793a025a7231, type: 3}
+      propertyPath: m_Interpolate
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4546963359770045194, guid: fac08214920b0074c8be793a025a7231, type: 3}
+      propertyPath: m_CollisionDetection
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5542279899557788797, guid: fac08214920b0074c8be793a025a7231, type: 3}
       propertyPath: m_Name
+      value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 5542279899557788797, guid: fac08214920b0074c8be793a025a7231, type: 3}
+      propertyPath: m_TagString
       value: Player
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -520189,6 +520218,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1160194943}
     m_Modifications:
+    - target: {fileID: 2133971027085973178, guid: 3de8acb7fb9fbbc478acdd221bffe04e, type: 3}
+      propertyPath: m_text
+      value: + 25
+      objectReference: {fileID: 0}
     - target: {fileID: 5412159831093428992, guid: 3de8acb7fb9fbbc478acdd221bffe04e, type: 3}
       propertyPath: m_Name
       value: Health
@@ -520323,7 +520356,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6801216934245994388, guid: 3de8acb7fb9fbbc478acdd221bffe04e, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_FloatArgument
-      value: 10
+      value: 25
       objectReference: {fileID: 0}
     - target: {fileID: 6801216934245994388, guid: 3de8acb7fb9fbbc478acdd221bffe04e, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
