@@ -2,16 +2,14 @@ using UnityEngine;
 
 public class Bullet : MonoBehaviour
 {
-    void Start()
-    {
-        Destroy(gameObject, 3f); // Удалить через 3 секунды, если никуда не попала
-    }
-
+    public float damage;
+    public float vampireForce;
+    
     void OnTriggerEnter2D(Collider2D hitInfo)
     {
         if (hitInfo.CompareTag("Enemy"))
         {
-            // Здесь можно вызвать метод получения урона у врага
+            hitInfo.GetComponent<EnemyHealth>().GetDamage(damage);
             Destroy(gameObject);
         }
     }

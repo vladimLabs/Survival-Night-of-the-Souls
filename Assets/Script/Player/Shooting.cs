@@ -2,14 +2,16 @@ using UnityEngine;
 
 public class Shooting : MonoBehaviour
 {
-    [SerializeField] private float range = 10f;       // ������ ������ ������
-    [SerializeField] private float fireRate = 1f;    // ��������� � �������
-    [SerializeField] private GameObject bulletPrefab; // ������ ����
-    [SerializeField] private Transform firePoint;     // ������ �������� ����
+    [SerializeField] private float range = 10f;       
+    [SerializeField] private float fireRate = 1f;   
+    [SerializeField] private GameObject bulletPrefab; 
+    [SerializeField] private Transform firePoint;
+    [SerializeField] private float damage;
+    [SerializeField] private float vampireForce;
 
     private float nextFireTime;
 
-    void Update()
+    private void Update()
     {
         GameObject target = FindClosestEnemy();
 
@@ -20,9 +22,8 @@ public class Shooting : MonoBehaviour
         }
     }
 
-    GameObject FindClosestEnemy()
+    private GameObject FindClosestEnemy()
     {
-        // ���� ��� ������� � ����� "Enemy"
         GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
         GameObject closest = null;
         float minDistance = range;
@@ -39,12 +40,32 @@ public class Shooting : MonoBehaviour
         return closest;
     }
 
-    void Shoot(GameObject target)
+    private void Shoot(GameObject target)
     {
-        GameObject bullet = Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
-
-        // ���������� ���� � ������� �����
+        Bullet bullet = Instantiate(bulletPrefab, firePoint.position, firePoint.rotation).GetComponent<Bullet>();
+        
+        bullet.damage = damage;
+        bullet.vampireForce = vampireForce;
+        
         Vector2 direction = (target.transform.position - firePoint.position).normalized;
-        bullet.GetComponent<Rigidbody2D>().linearVelocity = direction * 15f; // 15f - �������� ����
+        bullet.GetComponent<Rigidbody2D>().linearVelocity = direction * 15f; 
+    }
+
+    public void SetSpeed(float speed)
+    {
+        if (fireRate >= 0.1f)
+        {
+            fireRate -= speed;
+        }
+    }
+
+    public void SetDamage(float damage)
+    {
+        this.damage += damage;
+    }
+
+    public void SetVampireForce(float vampireForce)
+    {
+        this.vampireForce += vampireForce;
     }
 }
